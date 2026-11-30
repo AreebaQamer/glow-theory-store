@@ -1,0 +1,75 @@
+/* =========================================
+   HERO VIDEO: thora chhota
+   Height badalni ho to sirf --hero-h change karein
+   ========================================= */
+.hero-wrap {
+  --hero-h: clamp(420px, 72vh, 640px);
+  position: relative;
+  width: 100%;
+  height: var(--hero-h);
+  overflow: hidden;
+}
+
+/* andar ka hero section is height ko follow kare */
+.hero-wrap > * {
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: 100% !important;
+}
+
+.hero-wrap video,
+.hero-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 700px) {
+  .hero-wrap {
+    --hero-h: clamp(360px, 60vh, 520px);
+  }
+}
+/* ===== HERO: bada frame ===== */
+.hero-wrap .smooth-video-hero,
+.smooth-video-hero {
+  height: clamp(720px, 100vh, 1080px);
+  min-height: clamp(720px, 100vh, 1080px);
+}
+
+.smooth-video-hero .smooth-video-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 900px) {
+  .smooth-video-hero {
+    height: clamp(620px, 92vh, 860px);
+    min-height: clamp(620px, 92vh, 860px);
+  }
+}
+
+/* ===== HERO: force bada frame ===== */
+.hero-wrap {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+.hero-wrap .smooth-video-hero,
+.smooth-video-hero {
+  height: calc(100vh - 130px) !important;
+  min-height: 680px !important;
+  max-height: none !important;
+  aspect-ratio: auto !important;
+}
+
+.smooth-video-hero .smooth-video-bg {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+}
+.hero-wrap + * {
+  margin-top: 0 !important;
+}

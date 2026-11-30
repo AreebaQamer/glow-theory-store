@@ -1,0 +1,83 @@
+/* =========================================
+   FLOATING BASKET (horizontal)
+   import AFTER Navbar.css
+   ========================================= */
+body .fly-basket {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  width: 130px;
+  height: 84px;
+  z-index: 9998;
+  cursor: pointer;
+  outline: none;
+  filter: drop-shadow(0 14px 20px rgba(60, 40, 20, 0.25));
+}
+
+body .fly-basket:focus-visible {
+  outline: 2px solid #c97f8a;
+  outline-offset: 6px;
+  border-radius: 12px;
+}
+
+body .fly-basket .fly-basket-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+body .fly-basket .fly-basket-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+body .fly-basket .fly-basket-back  { z-index: 1; }
+body .fly-basket .fly-basket-front { z-index: 3; }
+
+/* products peeking out of the basket */
+body .fly-basket .fly-basket-items {
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  top: 4px;
+  height: 42px;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+body .fly-basket .fly-basket-inside-item {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  margin: 0 -3px;
+  object-fit: contain;
+  border-radius: 8px;
+  transform-origin: bottom center;
+  transform: rotate(calc((var(--i, 0) - 1) * 9deg));
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.28));
+}
+
+/* count badge */
+body .fly-basket .fly-basket-count {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #5c2431;
+  border: 2px solid #fffaf5;
+  color: #fff4ec;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}

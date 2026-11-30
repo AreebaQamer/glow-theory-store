@@ -1,0 +1,274 @@
+/* =========================================================
+   RESPONSIVE.CSS  -  navbar desktop <-> mobile (clean switch)
+   App.jsx mein sabse LAST import karein (Polish.css ke baad):
+     import './Responsive.css';
+   Breakpoint: 1100px (7 nav links us se kam width par nahi aate)
+   Mobile menu ka accordion (.m-group, .m-sub...) MobileSub.css se aata hai.
+   ========================================================= */
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip; /* side scroll na ho */
+}
+
+/* =========================================================
+   DESKTOP  (1101px aur upar)
+   ========================================================= */
+@media (min-width: 1101px) {
+  /* mobile cheezein poori tarah band (menu khula reh jaye to bhi) */
+  .site-shell .header .mobile-menu,
+  .mobile-menu-overlay {
+    display: none !important;
+  }
+
+  .site-shell .header .nav-left {
+    display: flex !important;
+  }
+
+  .site-shell .header {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr; /* logo | nav | actions */
+    align-items: center;
+    column-gap: 24px;
+    padding: 14px clamp(24px, 5vw, 72px);
+  }
+
+  .site-shell .header .brand {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+  }
+
+  .site-shell .header .nav-left {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: center;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    margin-left: 0;
+    gap: clamp(18px, 2.3vw, 44px);
+  }
+
+  .site-shell .header .nav-right {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+}
+
+/* laptop (1101 - 1350px): nav thora compact */
+@media (min-width: 1101px) and (max-width: 1350px) {
+  .site-shell .header .nav-left > button,
+  .site-shell .header .nav-left > .nav-item > button {
+    font-size: 11.5px;
+    letter-spacing: 0.14em;
+  }
+  .site-shell .header .nav-left {
+    gap: 18px;
+  }
+}
+
+/* =========================================================
+   MOBILE / TABLET  (1100px aur neeche)
+   ========================================================= */
+@media (max-width: 1100px) {
+  .site-shell .header {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr; /* menu | logo (center) | actions */
+    align-items: center;
+    column-gap: 8px;
+    padding: 10px 16px;
+  }
+
+  .site-shell .header.scrolled {
+    padding: 8px 16px;
+  }
+
+  /* desktop nav chhupao, hamburger dikhao */
+  .site-shell .header .nav-left {
+    display: none !important;
+  }
+
+  .site-shell .header .mobile-menu {
+    display: grid !important;
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    background: none;
+    border: none;
+    color: #2a1a20;
+    cursor: pointer;
+  }
+
+  .site-shell .header .brand {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: center;
+  }
+
+  .site-shell .header .brand-lockup {
+    height: 46px;
+  }
+
+  .site-shell .header.scrolled .brand-lockup {
+    height: 40px;
+  }
+
+  .site-shell .header .nav-right {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .site-shell .header .search-button {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+  }
+
+  .site-shell .header .search-button svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .site-shell .header .bag-button {
+    width: 40px;
+    height: 40px;
+  }
+
+  .site-shell .header .bag-button svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .site-shell .announcement {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    padding: 10px 0;
+  }
+
+  .site-shell .announcement-group span {
+    padding-right: 36px;
+  }
+
+  /* ---------- Mobile menu overlay (centered, MobileSub.css ke saath match) ---------- */
+  .mobile-menu-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 96px 24px 40px;
+    background: #fff6ef;
+    text-align: center;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .mobile-menu-overlay .brand {
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .mobile-menu-overlay .brand-lockup {
+    height: 48px;
+  }
+
+  .mobile-menu-overlay .close-menu {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    background: none;
+    border: none;
+    color: #2a1a20;
+    cursor: pointer;
+  }
+
+  /* direct links (OUR STORY, THE RITUAL, JOURNAL) + accordion buttons */
+  .mobile-menu-overlay > button:not(.close-menu),
+  .mobile-menu-overlay .m-group-btn {
+    width: 100%;
+    max-width: 320px;
+    padding: 15px 0;
+    background: none;
+    border: none;
+    border-bottom: 1px solid rgba(92, 36, 49, 0.1);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    color: #2a1a20;
+    cursor: pointer;
+    justify-content: center;
+  }
+
+  .mobile-menu-overlay .m-sub button {
+    background: none;
+    border: none;
+    font-family: inherit;
+    color: #6b5945;
+    cursor: pointer;
+  }
+
+  .mobile-menu-overlay .m-sub button:hover {
+    color: #b8566a;
+  }
+}
+
+/* chhote phones */
+@media (max-width: 480px) {
+  .site-shell .header {
+    padding: 8px 12px;
+  }
+  .site-shell .header .brand-lockup {
+    height: 42px;
+  }
+  .mobile-menu-overlay {
+    padding: 88px 18px 32px;
+  }
+}
+
+/* ===== Menu khula ho to header chhupao, overlay sab se upar ===== */
+.site-shell:has(.mobile-menu-overlay) .header {
+  visibility: hidden;
+}
+
+.mobile-menu-overlay {
+  z-index: 1000 !important;
+}
+
+/* overlay ke logo ko bhi header jaisa banao (kala background hatao) */
+.mobile-menu-overlay .brand-image {
+  filter: invert(1) hue-rotate(180deg);
+  mix-blend-mode: multiply;
+}
+
+/* overlay ke andar logo scroll ke saath na hile */
+@media (max-width: 1100px) {
+  .mobile-menu-overlay .brand,
+  .mobile-menu-overlay .close-menu {
+    position: fixed;
+    z-index: 2;
+  }
+}

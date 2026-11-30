@@ -1,0 +1,344 @@
+/* =========================================
+   TESTIMONIAL
+   ========================================= */
+.testi {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(90px, 11vw, 160px) 5%;
+  text-align: center;
+  color: #fff4ec;
+  background:
+    radial-gradient(55% 60% at 50% 0%, rgba(232, 163, 176, 0.25), transparent 70%),
+    radial-gradient(40% 50% at 90% 100%, rgba(201, 167, 95, 0.18), transparent 70%),
+    linear-gradient(160deg, #3a1420 0%, #5c2431 100%);
+}
+
+.testi-mark {
+  position: absolute;
+  top: -4%;
+  left: 50%;
+  transform: translateX(-50%);
+  font: italic 400 clamp(260px, 38vw, 520px)/1 'Playfair Display', serif;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(240, 205, 134, 0.18);
+  pointer-events: none;
+  user-select: none;
+}
+
+.testi-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.testi-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 0 0 26px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  color: #f0cd86;
+}
+
+.testi-line {
+  width: 44px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #f0cd86);
+}
+.testi-line:last-child {
+  background: linear-gradient(270deg, transparent, #f0cd86);
+}
+
+.testi-stars {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 34px;
+  color: #f0cd86;
+  filter: drop-shadow(0 4px 14px rgba(240, 205, 134, 0.4));
+}
+
+.testi-stage {
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.testi blockquote {
+  margin: 0;
+}
+
+.testi blockquote p {
+  margin: 0 0 40px;
+  font: italic 400 clamp(30px, 4.4vw, 58px)/1.25 'Playfair Display', serif;
+  letter-spacing: -0.01em;
+  color: #fffaf3;
+  text-shadow: 0 6px 40px rgba(0, 0, 0, 0.35);
+}
+
+.testi blockquote footer {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.testi-avatar {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  font: italic 400 24px/1 'Playfair Display', serif;
+  color: #3a1420;
+  background: linear-gradient(135deg, #ffc1cf, #f0cd86);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.testi-who {
+  text-align: left;
+}
+.testi-who strong {
+  display: block;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  color: #fff4ec;
+}
+.testi-who small {
+  display: block;
+  margin-top: 4px;
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #e8a3b0;
+}
+
+/* Dots */
+.testi-dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 44px 0 34px;
+}
+
+.testi-dots button {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 244, 236, 0.3);
+  cursor: pointer;
+  transition: all 0.4s ease;
+}
+
+.testi-dots button.active {
+  width: 34px;
+  background: linear-gradient(90deg, #f5b3c0, #f0cd86);
+}
+
+.testi-rating {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: rgba(255, 244, 236, 0.7);
+}
+.testi-rating strong {
+  font: 400 22px/1 'Playfair Display', serif;
+  color: #f0cd86;
+}
+
+/* =========================================
+   NEWSLETTER
+   ========================================= */
+.news {
+  padding: clamp(60px, 8vw, 110px) 5%;
+  background: #fff6ef;
+}
+
+.news-card {
+  position: relative;
+  overflow: hidden;
+  max-width: 1240px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: clamp(36px, 6vw, 90px);
+  align-items: center;
+  padding: clamp(40px, 6vw, 90px);
+  border: 1px solid rgba(201, 167, 95, 0.5);
+  background:
+    radial-gradient(60% 80% at 0% 0%, rgba(245, 179, 192, 0.55), transparent 70%),
+    radial-gradient(50% 70% at 100% 100%, rgba(240, 205, 134, 0.5), transparent 70%),
+    #fbe9df;
+  box-shadow: 0 40px 90px rgba(92, 36, 49, 0.15);
+}
+
+.news-glow {
+  position: absolute;
+  top: -120px;
+  right: -120px;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.7), transparent 70%);
+  pointer-events: none;
+}
+
+.news-sparkle {
+  position: absolute;
+  top: 34px;
+  right: 40px;
+  color: #c9a75f;
+  opacity: 0.9;
+}
+
+.news-copy,
+.news-form {
+  position: relative;
+  z-index: 1;
+}
+
+.news-eyebrow {
+  margin: 0 0 20px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  color: #b8635f;
+}
+
+.news h2 {
+  margin: 0 0 30px;
+  font: 400 clamp(42px, 5.4vw, 78px)/1.05 'Playfair Display', serif;
+  letter-spacing: -0.03em;
+  color: #2a1a20;
+}
+
+.news h2 em {
+  font-style: italic;
+  background: linear-gradient(100deg, #b8566a 0%, #c97f8a 50%, #c9a75f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.news-perks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.news-perks li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  color: #6b4a50;
+}
+
+.news-perks li svg {
+  flex: none;
+  padding: 4px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  color: #5c2431;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+/* Form */
+.news-form label {
+  display: block;
+  margin-bottom: 20px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #5c3a42;
+}
+
+.news-field {
+  display: flex;
+  background: #fffaf5;
+  border: 1px solid rgba(92, 36, 49, 0.25);
+  box-shadow: 0 14px 40px rgba(92, 36, 49, 0.12);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.news-field:focus-within {
+  border-color: #c97f8a;
+  box-shadow: 0 16px 46px rgba(201, 127, 138, 0.3);
+}
+
+.news-field input {
+  flex: 1;
+  min-width: 0;
+  padding: 20px 22px;
+  font-size: 15px;
+  color: #2a1a20;
+  background: transparent;
+  border: none;
+  outline: none;
+}
+
+.news-field button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 28px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: #fff4ec;
+  background: linear-gradient(135deg, #5c2431, #8a3a4c);
+  border: none;
+  cursor: pointer;
+  transition: all 0.4s ease;
+}
+
+.news-field button:hover {
+  background: linear-gradient(135deg, #8a3a4c, #c97f8a);
+}
+
+.news-fine {
+  margin: 14px 0 0;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: #9a7c80;
+}
+
+.news-success {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #3f7a55;
+}
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+@media (max-width: 900px) {
+  .news-card {
+    grid-template-columns: 1fr;
+  }
+  .testi-stage {
+    min-height: 360px;
+  }
+}
+
+@media (max-width: 520px) {
+  .news-field {
+    flex-direction: column;
+  }
+  .news-field button {
+    justify-content: center;
+    padding: 18px;
+  }
+}

@@ -1,0 +1,387 @@
+/* =========================================================
+   SCROLL-SCRUBBED VIDEO HERO
+   ========================================================= */
+
+.scroll-video-section {
+  position: relative;
+  width: 100%;
+  height: 300vh; /* Creates the scroll runway */
+  background: #2a1a20; 
+}
+
+.scroll-video-sticky {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scroll-video-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%; /* Adjusts where the focus is */
+  z-index: 1;
+}
+
+/* Dark gradient overlay to make white text readable */
+.scroll-video-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(42, 26, 32, 0.4) 0%,
+    rgba(42, 26, 32, 0.2) 50%,
+    rgba(42, 26, 32, 0.8) 100%
+  );
+  z-index: 2;
+}
+
+/* Foreground Content */
+.scroll-video-content {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  color: #fdf7f0;
+  padding: 0 5%;
+  max-width: 900px;
+  pointer-events: none; /* Allows scrolling through the text */
+}
+
+/* Re-enable pointer events for the button */
+.scroll-video-content .dark-cta {
+  pointer-events: auto;
+  margin-top: 30px;
+}
+
+.scroll-video-content .eyebrow {
+  color: #c9a75f; /* Gold accent */
+  margin-bottom: 25px;
+  letter-spacing: 0.25em;
+}
+
+.scroll-video-content h1 {
+  font: 400 clamp(56px, 8vw, 110px)/1 'Playfair Display', serif;
+  margin: 0;
+  letter-spacing: -0.04em;
+}
+
+.scroll-video-content h1 em {
+  color: #c97f8a; /* Dusty rose accent */
+  font-style: italic;
+}
+
+.scroll-video-content .subtext {
+  font-size: 14px;
+  max-width: 500px;
+  margin: 25px auto 0;
+  line-height: 1.8;
+  color: #f4d7d3;
+  font-weight: 300;
+}
+
+/* Mobile Adjustments */
+@media (max-width: 768px) {
+  .scroll-video-bg {
+    object-position: 70% center; /* Shift focus on mobile */
+  }
+  .scroll-video-section {
+    height: 250vh; /* Slightly shorter for mobile */
+  }
+  .scroll-video-content h1 {
+    font-size: 48px;
+  }
+}
+/* =========================================================
+   SCROLL-SCRUBBED VIDEO HERO
+   ========================================================= */
+
+.scroll-video-section {
+  position: relative;
+  width: 100%;
+  height: 250vh; /* Kam kiya gaya hai taake scroll zyada lamba na lage */
+  background: #2a1a20; 
+}
+
+.scroll-video-sticky {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scroll-video-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  will-change: transform; /* Browser ko batata hai ke yeh change hoga */
+}
+
+.scroll-video-bg.ready {
+  opacity: 1;
+}
+
+/* --- LOADER STYLES --- */
+.video-loader {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background: #2a1a20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #c9a75f;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 2px solid rgba(201, 167, 95, 0.2);
+  border-top-color: #c9a75f;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 20px;
+}
+
+.video-loader p {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  font-weight: 600;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* --- CONTENT STYLES (Same as before) --- */
+.scroll-video-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(42, 26, 32, 0.3) 0%,
+    rgba(42, 26, 32, 0.2) 50%,
+    rgba(42, 26, 32, 0.85) 100%
+  );
+  z-index: 2;
+}
+
+.scroll-video-content {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  color: #fdf7f0;
+  padding: 0 5%;
+  max-width: 900px;
+  pointer-events: none; 
+}
+
+.scroll-video-content .dark-cta {
+  pointer-events: auto;
+  margin-top: 30px;
+}
+
+.scroll-video-content .eyebrow {
+  color: #c9a75f;
+  margin-bottom: 25px;
+  letter-spacing: 0.25em;
+}
+
+.scroll-video-content h1 {
+  font: 400 clamp(56px, 8vw, 110px)/1 'Playfair Display', serif;
+  margin: 0;
+  letter-spacing: -0.04em;
+}
+
+.scroll-video-content h1 em {
+  color: #c97f8a;
+  font-style: italic;
+}
+
+.scroll-video-content .subtext {
+  font-size: 14px;
+  max-width: 500px;
+  margin: 25px auto 0;
+  line-height: 1.8;
+  color: #f4d7d3;
+  font-weight: 300;
+}
+
+@media (max-width: 768px) {
+  .scroll-video-bg { object-position: 70% center; }
+  .scroll-video-section { height: 200vh; } /* Mobile par aur kam */
+  .scroll-video-content h1 { font-size: 48px; }
+}
+/* =========================================================
+   SCROLL-SCRUBBED CANVAS HERO
+   ========================================================= */
+.scroll-video-section {
+  position: relative;
+  width: 100%;
+  height: 250vh; 
+  background: #2a1a20; 
+}
+
+.scroll-video-sticky {
+  position: sticky;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden; /* Text ko screen se bahar jaane se rokta hai */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scroll-canvas-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  
+  /* 👇 YEH 2 LINES ADD KAREIN 👇 */
+  will-change: transform;
+  transform: translateZ(0);
+}
+.scroll-video-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(42, 26, 32, 0.3) 0%,
+    rgba(42, 26, 32, 0.2) 50%,
+    rgba(42, 26, 32, 0.85) 100%
+  );
+  z-index: 2;
+}
+
+.scroll-video-content {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  color: #fdf7f0;
+  padding: 0 5%;
+  width: 100%;
+  max-width: 900px;
+  pointer-events: none;
+}
+
+.scroll-video-content .eyebrow {
+  color: #c9a75f;
+  margin-bottom: 25px;
+  letter-spacing: 0.25em;
+}
+.scroll-video-content h1 {
+  font: 400 clamp(56px, 8vw, 110px)/1 'Playfair Display', serif;
+  margin: 0;
+  letter-spacing: -0.04em;
+}
+.scroll-video-content h1 em {
+  color: #c97f8a;
+  font-style: italic;
+}
+.scroll-video-content .subtext {
+  font-size: 14px;
+  max-width: 500px;
+  margin: 25px auto 0;
+  line-height: 1.8;
+  color: #f4d7d3;
+  font-weight: 300;
+}
+
+.scroll-video-section {
+  position: relative;
+  width: 100%;
+  height: auto;
+}
+
+.scroll-video-sticky {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background: #f5f0eb;
+}
+
+.scroll-canvas-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 1;
+}
+
+.scroll-video-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: rgba(0, 0, 0, 0.12);
+  pointer-events: none;
+}
+
+.scroll-video-content {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 10%;
+  transform: translateY(-50%);
+  max-width: 550px;
+  color: #fff;
+}
+
+.scroll-video-content .eyebrow {
+  letter-spacing: 4px;
+  font-size: 12px;
+  margin-bottom: 20px;
+}
+
+.scroll-video-content h1 {
+  font-size: clamp(42px, 6vw, 78px);
+  line-height: 1.05;
+  margin-bottom: 20px;
+}
+
+.scroll-video-content h1 em {
+  font-family: Georgia, serif;
+  font-weight: 400;
+}
+
+.scroll-video-content .subtext {
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 420px;
+}
+
+@media (max-width: 768px) {
+  .scroll-video-content {
+    left: 7%;
+    right: 7%;
+  }
+
+  .scroll-video-content h1 {
+    font-size: 45px;
+  }
+}
+

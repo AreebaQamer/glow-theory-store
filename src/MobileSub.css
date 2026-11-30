@@ -1,0 +1,8 @@
+/* Mobile menu accordion (sub options) */
+.m-group { width: 100%; max-width: 320px; text-align: center; }
+.m-group-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.m-chev { transition: transform .25s ease; }
+.m-chev.open { transform: rotate(180deg); }
+.m-sub { overflow: hidden; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.m-sub button { font-size: 13px !important; letter-spacing: .08em; opacity: .75; padding: 8px 0 !important; }
+.m-sub button:hover { opacity: 1; }
