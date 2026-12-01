@@ -18,7 +18,7 @@ const STATS = [
   { num: '01', label: 'Radiant you' },
 ];
 
-export default function PhilosophySection({ onNavigate }) {
+export default function PhilosphySection({ onNavigate }) {
   return (
     <section className="phil" id="story">
       <span className="phil-ghost" aria-hidden="true">01</span>
